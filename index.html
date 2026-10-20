@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT for Research Support | TU Delft</title>
+<meta name="description" content="IT for Research Support is an expert pool of advisors helping TU Delft researchers get access to the right resources and support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens, sampled from the TU Delft DCC page ===== */
+  :root {
+    --cyan: #00A6D6;          /* top bar, services band, "Directly to" box, card titles */
+    --cyan-text: #00A6D6;     /* cyan used as text on white */
+    --page: #FFFFFF;
+    --band: #F7F7F7;          /* light grey intro band */
+    --card: #FFFFFF;
+    --text: #222222;
+    --muted: #555555;
+    --line: #DDDDDD;
+    --label: #BDB7B6;         /* small grey label in the hero */
+    --label-text: #222222;
+    --illus: #ECF8FC;         /* pale cyan behind card illustrations */
+    --on-cyan: #FFFFFF;
+    --footer: #0C2340;        /* TU Delft dark blue */
+    --slab: "Roboto Slab", Georgia, serif;
+    --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --wrap: 1030px;           /* the DCC page uses a narrow centred column */
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --cyan: #00A6D6; --cyan-text: #4CC6EA;
+      --page: #121A22; --band: #18232E; --card: #1D2A37;
+      --text: #E8EDF2; --muted: #A9B4BF; --line: #2D3C4B;
+      --label: #4A4F55; --label-text: #F0F0F0; --illus: #22374A;
+      --footer: #081729; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --cyan: #00A6D6; --cyan-text: #4CC6EA;
+    --page: #121A22; --band: #18232E; --card: #1D2A37;
+    --text: #E8EDF2; --muted: #A9B4BF; --line: #2D3C4B;
+    --label: #4A4F55; --label-text: #F0F0F0; --illus: #22374A;
+    --footer: #081729; color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 50px); }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 0.9375rem/1.65 var(--sans); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--cyan-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+  h1, h2, h3 { font-family: var(--slab); margin: 0; line-height: 1.2; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; color: #222; padding: .5rem 1rem; z-index: 50; }
+
+  /* ===== Top bar (cyan, white text) ===== */
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--cyan); }
+  .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--cyan); color: var(--on-cyan); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 50px; gap: 1rem; position: relative; }
+  .brand { color: var(--on-cyan); display: flex; align-items: baseline; gap: .6rem; }
+  .brand:hover { text-decoration: none; }
+  /* Replace this text with the official TU Delft logo file (white version), e.g. <img src="img/tudelft-logo-white.svg" alt="TU Delft" height="34"> */
+  .brand-logo { font: 700 1.45rem/1 var(--sans); letter-spacing: -.02em; }
+  .brand-unit { font: 400 .85rem/1 var(--sans); opacity: .9; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6rem; }
+  .nav a { color: var(--on-cyan); font: 400 .9rem/1 var(--sans); }
+  .menu-btn { display: none; background: none; border: 1.5px solid var(--on-cyan); color: var(--on-cyan);
+    border-radius: 999px; padding: .3rem .85rem; font: 400 .85rem var(--sans); cursor: pointer; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; color: #fff;
+    /* Photo: researchers in a lab (Unsplash). Swap for your own, e.g. url("img/hero.jpg"). */
+    --hero-image: url("https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1800&q=75&auto=format&fit=crop");
+    background:
+      linear-gradient(90deg, rgba(12,35,64,.78) 0%, rgba(12,35,64,.45) 55%, rgba(0,0,0,.2) 100%),
+      var(--hero-image, linear-gradient(115deg, #3a4b5c 0%, #1d2a38 55%, #0c2340 100%));
+    background-size: cover; background-position: center;
+  }
+  .hero .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 346px; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .hero-label { display: inline-block; background: var(--label); color: var(--label-text);
+    font: 400 .66rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .35rem .6rem; }
+  .hero h1 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 500; margin: .7rem 0 1.1rem; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+  .hero-tagline { font: 700 .7rem/1.4 var(--sans); letter-spacing: .05em; text-transform: uppercase; margin: 0; }
+  .direct { background: var(--cyan); color: #fff; padding: 1.25rem 1.25rem 1.6rem; width: 184px; flex: none; }
+  .direct h2 { font: 700 .62rem/1 var(--slab); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.1rem; }
+  .direct ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .direct a { color: #fff; font-size: .88rem; display: flex; gap: .5rem; align-items: baseline; }
+  .direct a::before { content: "›"; font-size: 1.05rem; line-height: 0; }
+
+  /* ===== Intro band (grey, heading left / text right) ===== */
+  .intro { background: var(--band); padding: 2.2rem 0 1.6rem; }
+  .split { display: grid; grid-template-columns: 1fr 2.6fr; gap: 2rem; }
+  .split h2 { font-size: 1.75rem; font-weight: 400; }
+  .split p { margin: 0 0 1rem; max-width: 70ch; }
+
+  /* ===== Services band (cyan, white cards) ===== */
+  .services { background: var(--cyan); padding: 2.1rem 0 2.6rem; }
+  .services > .wrap > h2 { color: #fff; font-size: 1.75rem; font-weight: 400; margin-bottom: 1.1rem; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .card { background: var(--card); min-width: 0; }
+  .card-body, .card h3 { min-width: 0; overflow: hidden; }
+  .card a { display: flex; flex-direction: column; height: 100%; color: var(--text); }
+  .card a:hover { text-decoration: none; }
+  .card a:hover h3 { text-decoration: underline; }
+  /* Image slot: shows the service photo; falls back to the line icon if the photo is missing or fails to load */
+  .illus { background: var(--illus); aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; position: relative; }
+  .illus svg { width: 40%; height: auto; stroke: var(--cyan); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .illus img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .card a:hover .illus img { transform: scale(1.05); }
+  .card { transition: box-shadow .2s ease, transform .2s ease; }
+  .card:hover { box-shadow: 0 8px 22px rgba(0,0,0,.18); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .card, .illus img { transition: none; } .card:hover, .card a:hover .illus img { transform: none; } }
+  .card-body { padding: 1.1rem 1rem 1.5rem; }
+  .card h3 { color: var(--cyan-text); font-weight: 400; white-space: nowrap; font-size: 1.15rem; /* resized by script to fit */ }
+  .card p { margin: .7rem 0 0; font-size: .875rem; line-height: 1.6; }
+
+  /* ===== Events and news ===== */
+  .feeds { padding: 3rem 0 3.5rem; }
+  .feed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .feed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+  .feed-head h2 { font-size: 1.75rem; font-weight: 400; }
+  .more { font-size: .88rem; white-space: nowrap; }
+  .more::before { content: "› "; }
+  .feed-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .feed-list li { border-bottom: 1px solid var(--line); }
+  .item { display: grid; gap: 1rem; padding: 1rem 0; color: var(--text); }
+  .item:hover { text-decoration: none; }
+  .item:hover h3 { text-decoration: underline; }
+  .item h3 { color: var(--cyan-text); font-size: 1.08rem; font-weight: 400; }
+  .item p { margin: .25rem 0 0; font-size: .875rem; }
+  .event { grid-template-columns: 4rem 1fr; }
+  .date { background: var(--cyan); color: #fff; text-align: center; padding: .5rem 0 .55rem; align-self: start; }
+  .date b { display: block; font: 500 1.55rem/1 var(--slab); }
+  .date small { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; margin-top: .25rem; }
+  .meta { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+  .tag { display: inline-block; background: var(--label); color: var(--label-text);
+    font: 400 .62rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .3rem .5rem; margin-bottom: .45rem; }
+  .deadline { font-size: .85rem; font-weight: 700; margin-top: .35rem; }
+  .empty { padding: 1.25rem 0; color: var(--muted); }
+
+  /* ===== Footer ===== */
+  .site-footer { background: var(--footer); color: #C9D3DD; padding: 2rem 0; font-size: .875rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; }
+  .site-footer strong { color: #fff; font-family: var(--slab); font-weight: 400; font-size: 1rem; }
+  .site-footer a { color: #fff; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.4rem; flex-wrap: wrap; }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .cards { grid-template-columns: repeat(6, 1fr); }
+    .cards > li { grid-column: span 2; }
+    .cards > li:nth-child(n+4) { grid-column: span 3; }
+  }
+  @media (max-width: 780px) {
+    .hero .wrap { flex-direction: column; align-items: flex-start; }
+    .direct { width: 100%; }
+    .split, .feed-grid { grid-template-columns: 1fr; }
+    .split { gap: .8rem; }
+    .feed-grid { gap: 2.5rem; }
+    .menu-btn { display: inline-block; }
+    .nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--cyan); display: none; }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; gap: 0; padding: .25rem 1.25rem 1rem; }
+    .nav a { display: block; padding: .8rem 0; border-bottom: 1px solid rgba(255,255,255,.35); font-size: 1rem; }
+  }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .cards > li, .cards > li:nth-child(n+4) { grid-column: auto; }
+    .brand-unit { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="IT for Research Support, home">
+      <span class="brand-logo">TU Delft</span>
+      <span class="brand-unit">IT for Research Support</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <!-- TODO: replace # with real page URLs -->
+        <li><a href="#about">About us</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="hero-label">IT4RS TU Delft</span>
+        <h1>IT for Research Support</h1>
+        <p class="hero-tagline">The right resources and support for your research</p>
+      </div>
+      <nav class="direct" aria-labelledby="direct-title">
+        <h2 id="direct-title">Directly to</h2>
+        <ul>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#news">Grants and opportunities</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="intro" id="about">
+    <div class="wrap split">
+      <h2>Who we are</h2>
+      <div>
+        <p>IT4ResearchSupport is an expert pool of advisors helping you to get access to the right resources and support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title">Services</h2>
+      <ul class="cards" id="cards"></ul>
+    </div>
+  </section>
+
+  <section class="feeds">
+    <div class="wrap feed-grid">
+      <div id="events">
+        <div class="feed-head">
+          <h2 id="events-title">IT4RS events</h2>
+          <a class="more" href="#all-events">All events</a><!-- TODO: link -->
+        </div>
+        <ul class="feed-list" id="events-list" aria-labelledby="events-title"></ul>
+      </div>
+      <div id="news">
+        <div class="feed-head">
+          <h2 id="news-title">News and opportunities</h2>
+          <a class="more" href="#all-news">All news</a><!-- TODO: link -->
+        </div>
+        <ul class="feed-list" id="news-list" aria-labelledby="news-title"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div><strong>IT for Research Support</strong><br>Delft University of Technology</div>
+    <ul>
+      <li><a href="#about">About us</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONTENT: edit these lists to update the page.
+   Every "url" is a placeholder (#) until the real links are added.
+   ===================================================================== */
+
+const ICONS = {
+  cloud: '<path d="M18 46h30a11 11 0 0 0 0-22 15 15 0 0 0-29-2A12 12 0 0 0 18 46Z"/>',
+  dcc:   '<path d="M22 18 8 32l14 14M42 18l14 14-14 14M36 12 28 52"/>',
+  ai:    '<circle cx="32" cy="32" r="6"/><circle cx="12" cy="14" r="4"/><circle cx="52" cy="14" r="4"/><circle cx="12" cy="50" r="4"/><circle cx="52" cy="50" r="4"/><path d="M15 17l12 11M49 17 37 28M15 47l12-11M49 47 37 36"/>',
+  infra: '<rect x="12" y="10" width="40" height="12" rx="2"/><rect x="12" y="26" width="40" height="12" rx="2"/><rect x="12" y="42" width="40" height="12" rx="2"/><path d="M19 16h.01M19 32h.01M19 48h.01"/>',
+  data:  '<ellipse cx="32" cy="14" rx="18" ry="6"/><path d="M14 14v36c0 3.3 8 6 18 6s18-2.7 18-6V14M14 32c0 3.3 8 6 18 6s18-2.7 18-6"/>',
+};
+
+/* Photos are free Unsplash images (unsplash.com/license). Replace "img" with
+   your own photos, e.g. img: "img/cloud.jpg". Leave it out to show the icon. */
+const UNSPLASH = id => `https://images.unsplash.com/photo-${id}?w=640&h=427&q=75&auto=format&fit=crop`;
+
+const SERVICES = [
+  { name: "Cloud4Research", icon: "cloud", img: UNSPLASH("1581091226825-a6a2a5aee158"),
+    text: "Cloud computing resources and accounts for research projects", url: "https://tu-delft-ict-innovation.github.io/Cloud4Research/" },
+  { name: "DCC", icon: "dcc", img: UNSPLASH("1522071820081-009f0129c71c"),
+    text: "Digital Competence Centre: hands-on help with research software and data", url: "https://www.tudelft.nl/digital-competence-centre" },
+  { name: "AI4Research", icon: "ai", img: UNSPLASH("1507413245164-6160d8298b31"),
+    text: "AI tools, guidance and training for your research", url: "#ai4research" },
+  { name: "Infra4Research", icon: "infra", img: UNSPLASH("1558494949-ef010cbdcc31"),
+    text: "Computing infrastructure for research, from servers to storage", url: "https://tulip.pages.ewi.tudelft.nl/user-manual/" },
+  { name: "DataPlatform4Research", icon: "data", img: UNSPLASH("1551288049-bebda4e38f71"),
+    text: "Store, manage and share your research data", url: "#dataplatform4research" },
+];
+
+/* Events: date in YYYY-MM-DD. Past events are hidden automatically. */
+const EVENTS = [
+  { date: "2026-11-04", title: "AI & Mobility Hackathon 2026",
+    time: "09:30–17:00", place: "Mondai | House of AI", type: "Hackathon",
+    url: "https://www.tudelft.nl/evenementen/2026/delft-ai/ai-mobility-hackathon-2026" },
+  { date: "2026-11-06", title: "Introduction to high-performance computing with DelftBlue",
+    time: "09:30–17:00", place: "Penguinlab, EWI building (36), 2nd floor", type: "Course",
+    url: "https://www.tudelft.nl/evenementen/2026/dcse/courses/introduction-to-high-performance-computing-with-delftblue-6-november-2026" },
+  { date: "2026-11-12", title: "ELLIS Generative AI Workgroup: kick-off",
+    time: "11:00–13:00", place: "Connect @ Mondai | House of AI", type: "Kick-off",
+    url: "https://www.tudelft.nl/evenementen/2026/delft-ai/ellis/ellis-generative-ai-workgroup-kick-off" },
+];
+
+/* News: type is "Grant", "Resource", "Opportunity" or "News". deadline is optional. */
+const NEWS = [
+  { type: "Opportunity", title: "Elsevier AI in Science Enablers: free LeapSpace licence",
+    text: "Researchers in the EU, UK, Norway and Switzerland can apply for 12 months of free access to LeapSpace and other Elsevier AI tools. Up to 10 licences per institution; applications are reviewed from 30 October.",
+    url: "https://www.elsevier.com/promotions/eu-ai-science-enablers-portal" },
+  { type: "Grant", title: "Google DeepMind and Google Cloud: $3M in compute credits for European science",
+    text: "Up to 200 European researchers get $3 million in compute credits and access to frontier models such as AlphaFold 3, AlphaGenome and AlphaEvolve.",
+    url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/were-powering-european-scientific-discovery-with-advanced-ai-compute-and-frontier-models/" },
+];
+
+/* ===================================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmt = (d, o) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", o);
+
+document.getElementById("cards").innerHTML = SERVICES.map(s => `
+  <li class="card"><a href="${esc(s.url)}">
+    <div class="illus" aria-hidden="true"><svg viewBox="0 0 64 64">${ICONS[s.icon] || ""}</svg>${s.img
+      ? `<img src="${esc(s.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</div>
+    <div class="card-body"><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div>
+  </a></li>`).join("");
+
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = EVENTS.filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+document.getElementById("events-list").innerHTML = upcoming.length
+  ? upcoming.map(e => `
+    <li><a class="item event" href="${esc(e.url)}">
+      <span class="date" aria-hidden="true"><b>${fmt(e.date, { day: "numeric" })}</b><small>${fmt(e.date, { month: "short" })}</small></span>
+      <div>
+        <span class="tag">${esc(e.type)}</span>
+        <h3>${esc(e.title)}</h3>
+        <div class="meta">${fmt(e.date, { weekday: "long", day: "numeric", month: "long" })}, ${esc(e.time)}<br>${esc(e.place)}</div>
+      </div>
+    </a></li>`).join("")
+  : `<li class="empty">No upcoming events at the moment. New sessions are announced here and on the blog.</li>`;
+
+document.getElementById("news-list").innerHTML = NEWS.length
+  ? NEWS.map(n => `
+    <li><a class="item" href="${esc(n.url)}">
+      <div>
+        <span class="tag">${esc(n.type)}</span>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.text)}</p>
+        ${n.deadline ? `<div class="deadline">Deadline: ${fmt(n.deadline, { day: "numeric", month: "long", year: "numeric" })}</div>` : ""}
+      </div>
+    </a></li>`).join("")
+  : `<li class="empty">No open calls right now. Grants, resources and opportunities appear here when they open.</li>`;
+
+/* Fit card titles: every title gets the same size, the largest at which the
+   longest one (DataPlatform4Research) still fits its card on one line. */
+function fitTitles() {
+  const titles = [...document.querySelectorAll(".card h3")];
+  if (!titles.length) return;
+  const MAX = 19.2, MIN = 11;               // px
+  let size = MAX;
+  titles.forEach(t => t.style.fontSize = size + "px");
+  const overflows = () => titles.some(t => t.scrollWidth > t.clientWidth + 0.5);
+  while (overflows() && size > MIN) {
+    size -= 0.25;
+    titles.forEach(t => t.style.fontSize = size + "px");
+  }
+}
+fitTitles();
+document.fonts && document.fonts.ready.then(fitTitles);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitTitles, 100); });
+
+/* Mobile menu */
+const btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+btn.addEventListener("click", () => btn.setAttribute("aria-expanded", nav.classList.toggle("open")));
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+</script>
+</body>
+</html>
