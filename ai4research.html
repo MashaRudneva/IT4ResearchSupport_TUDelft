@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI4Research Support | TU Delft</title>
+<meta name="description" content="AI4Research Support is under construction: AI tools, guidance and training for TU Delft researchers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens (same as the IT4RS home page) ===== */
+  :root {
+    --cyan: #00A6D6; --cyan-text: #00A6D6;
+    --page: #FFFFFF; --band: #F7F7F7; --card: #FFFFFF;
+    --text: #222222; --muted: #555555; --line: #DDDDDD;
+    --label: #BDB7B6; --label-text: #222222;
+    --scene: #ECF8FC; --scene-grid: #D3EEF7; --machine: #0C2340; --robot-head: #E4ECF2;
+    --footer: #0C2340;
+    --slab: "Roboto Slab", Georgia, serif;
+    --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --wrap: 1030px;
+    color-scheme: light;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --cyan-text: #4CC6EA; --page: #121A22; --band: #18232E; --card: #1D2A37;
+      --text: #E8EDF2; --muted: #A9B4BF; --line: #2D3C4B; --label: #4A4F55; --label-text: #F0F0F0;
+      --scene: #16283A; --scene-grid: #1E3348; --machine: #050E19; --robot-head: #C9D6E2;
+      --footer: #081729; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --cyan-text: #4CC6EA; --page: #121A22; --band: #18232E; --card: #1D2A37;
+    --text: #E8EDF2; --muted: #A9B4BF; --line: #2D3C4B; --label: #4A4F55; --label-text: #F0F0F0;
+    --scene: #16283A; --scene-grid: #1E3348; --machine: #050E19; --robot-head: #C9D6E2;
+    --footer: #081729; color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 0.9375rem/1.65 var(--sans); }
+  a { color: var(--cyan-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+  h1, h2, h3 { font-family: var(--slab); margin: 0; line-height: 1.2; font-weight: 400; }
+
+  /* ===== Top bar ===== */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--cyan); color: #fff; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 50px; gap: 1rem; }
+  .brand { color: #fff; display: flex; align-items: baseline; gap: .6rem; }
+  .brand:hover { text-decoration: none; }
+  .brand-logo { font: 700 1.45rem/1 var(--sans); letter-spacing: -.02em; }
+  .brand-unit { font: 400 .85rem/1 var(--sans); opacity: .9; }
+  .back { color: #fff; font-size: .9rem; white-space: nowrap; }
+
+  /* ===== Intro ===== */
+  .intro { background: var(--band); padding: 2.2rem 0 1.4rem; }
+  .wip { display: inline-flex; align-items: center; gap: .45rem; background: var(--label); color: var(--label-text);
+    font: 400 .66rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .35rem .6rem; }
+  .wip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #FFB81C; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .intro h1 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 500; margin: .7rem 0 .6rem; }
+  .intro p { margin: 0; max-width: 62ch; }
+
+  /* ===== Construction scene ===== */
+  .site { padding: 1.6rem 0 1rem; }
+  .scene { background: var(--scene); border: 1px solid var(--line);
+    background-image: linear-gradient(var(--scene-grid) 1px, transparent 1px), linear-gradient(90deg, var(--scene-grid) 1px, transparent 1px);
+    background-size: 28px 28px; }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .scene text { font-family: var(--sans); }
+  .status { display: flex; align-items: center; gap: 1rem; margin-top: .8rem; font-size: .9rem; color: var(--muted); min-height: 1.6rem; }
+  .status b { color: var(--text); font-weight: 700; }
+  .bar { flex: 0 0 160px; height: 8px; background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--cyan); transition: width .4s ease; }
+
+  /* ===== Info ===== */
+  .info { padding: 1.6rem 0 3rem; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .info h2 { font-size: 1.5rem; margin-bottom: .7rem; }
+  .info ul { margin: 0; padding-left: 1.1rem; }
+  .info li { margin-bottom: .35rem; }
+  .links { list-style: none; padding: 0 !important; border-top: 1px solid var(--line); }
+  .links li { border-bottom: 1px solid var(--line); margin: 0; }
+  .links a { display: block; padding: .6rem 0; }
+  .links a::before { content: "› "; }
+  .links small { display: block; color: var(--muted); font-size: .8rem; margin-top: -.45rem; padding-bottom: .55rem; }
+
+  .site-footer { background: var(--footer); color: #C9D3DD; padding: 2rem 0; font-size: .875rem; }
+  .site-footer strong { color: #fff; font-family: var(--slab); font-weight: 400; font-size: 1rem; }
+  .site-footer a { color: #fff; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+  @media (max-width: 700px) {
+    .info-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .brand-unit { display: none; }
+    .bar { flex-basis: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="IT for Research Support, home">
+      <span class="brand-logo">TU Delft</span>
+      <span class="brand-unit">IT for Research Support</span>
+    </a>
+    <a class="back" href="./">‹ Back to IT4RS</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="wip">Work in progress</span>
+      <h1>AI4Research Support</h1>
+      <p>Our robots are still building this service: a complete pipeline of AI tools, compute, storage, automation, security and publishing support for TU Delft research. Check back soon.</p>
+    </div>
+  </section>
+
+  <section class="site" aria-label="Construction animation">
+    <div class="wrap">
+      <div class="scene"><svg id="scene" role="img" aria-label="Animation: two robots assemble a research pipeline from blocks for storage, compute, AI tooling, automation, cybersecurity and publishing, then data starts flowing through it."></svg></div>
+      <div class="status" aria-hidden="true"><div class="bar"><span id="bar"></span></div><span id="status">Starting up…</span></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="wrap info-grid">
+      <div>
+        <h2>What we're building</h2>
+        <!-- Edit this list to match your plans -->
+        <ul>
+          <li>Guidance on choosing AI tools for your research</li>
+          <li>Access to secure, locally hosted language models</li>
+          <li>GPU compute for training and running models</li>
+          <li>Support for responsible and compliant use of AI</li>
+          <li>Training and hands-on help</li>
+        </ul>
+      </div>
+      <div>
+        <h2>In the meantime</h2>
+        <ul class="links">
+          <li><a href="https://tulip.pages.ewi.tudelft.nl/user-manual/">TULIP</a><small>Locally hosted language models (Infra4Research)</small></li>
+          <li><a href="https://daic.tudelft.nl/">Delft AI Cluster (DAIC)</a><small>GPU cluster for AI research</small></li>
+          <li><a href="https://daic.tudelft.nl/support/training/">DAIC training</a><small>Courses on using the cluster</small></li>
+          <li><a href="https://www.tudelft.nl/en/research-support/planning-set-up/responsible-and-compliant-research">Responsible and compliant research</a><small>Rules and guidance, including for AI use</small></li>
+          <li><a href="https://www.tudelft.nl/en/digital-competence-centre">Digital Competence Centre</a><small>Hands-on help with research software and data</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>IT for Research Support</strong><br>Delft University of Technology</div>
+    <a href="./">‹ Back to IT4RS</a>
+  </div>
+</footer>
+
+<script>
+/* Pipeline blocks, in build order. Colours are TU Delft brand colours; icons use a 64×64 grid. */
+const BLOCKS = [
+  { name: "Storage", color: "#0076C2",
+    icon: '<ellipse cx="32" cy="16" rx="16" ry="6"/><path d="M16 16v32c0 3.3 7.2 6 16 6s16-2.7 16-6V16M16 32c0 3.3 7.2 6 16 6s16-2.7 16-6"/>' },
+  { name: "Compute", color: "#6F1D77",
+    icon: '<rect x="18" y="18" width="28" height="28" rx="3"/><rect x="26" y="26" width="12" height="12"/><path d="M24 18v-7M32 18v-7M40 18v-7M24 53v-7M32 53v-7M40 53v-7M18 24h-7M18 32h-7M18 40h-7M53 24h-7M53 32h-7M53 40h-7"/>' },
+  { name: "AI tooling", color: "#00A6D6",
+    icon: '<circle cx="32" cy="32" r="6"/><circle cx="13" cy="15" r="4"/><circle cx="51" cy="15" r="4"/><circle cx="13" cy="49" r="4"/><circle cx="51" cy="49" r="4"/><path d="M16 18l11 10M48 18 37 28M16 46l11-10M48 46 37 36"/>' },
+  { name: "Automation", color: "#009B77",
+    icon: '<circle cx="32" cy="32" r="9"/><path d="M32 10v8M32 46v8M10 32h8M46 32h8M16.4 16.4l5.7 5.7M41.9 41.9l5.7 5.7M16.4 47.6l5.7-5.7M41.9 22.1l5.7-5.7"/>' },
+  { name: "Cybersecurity", color: "#E03C31",
+    icon: '<path d="M32 9 50 16v13c0 12-8 21-18 25-10-4-18-13-18-25V16Z"/><path d="M24 32l6 6 11-12"/>' },
+  { name: "Publishing", color: "#EC6842",
+    icon: '<path d="M19 9h19l8 8v38H19Z"/><path d="M38 9v8h8M25 29h15M25 37h15M25 45h10"/>' },
+];
+const ROBOTS = ["#00A6D6", "#EC6842"];
+
+const S = 1.4;                                   // seconds between jobs
+const D = 2.8;                                   // seconds per job (fetch, carry, place, return)
+const BUILT = (BLOCKS.length - 1) * S + D;       // pipeline complete
+const FLOW = 6;                                  // seconds of data flowing
+const FADE = 1.2;
+const CYCLE = BUILT + FLOW + FADE + 0.6;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("scene");
+const statusEl = document.getElementById("status"), barEl = document.getElementById("bar");
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const ease = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+let L, G;   // layout numbers and SVG element references
+
+function layout() {
+  const W = Math.max(300, svg.parentElement.clientWidth);
+  const n = BLOCKS.length;
+  const cols = W >= 760 ? n : W >= 480 ? 3 : 2;
+  const rows = Math.ceil(n / cols);
+  const gap = cols === n ? 34 : 44;
+  const bw = Math.min(104, (W - 48 - gap * (cols - 1)) / cols);
+  const bh = bw * .78;
+  const s = clamp(bw / 100, .62, 1);             // robot scale
+  const robotH = 56 * s;
+  const rowH = bh + 34 + robotH * .6;
+  const x0 = (W - (cols * bw + (cols - 1) * gap)) / 2;
+  const slots = BLOCKS.map((b, i) => {
+    const r = Math.floor(i / cols), k = i % cols, c = r % 2 ? cols - 1 - k : k;   // snake order
+    return { x: x0 + c * (bw + gap) + bw / 2, y: 22 + bh / 2 + r * rowH };
+  });
+  const machineTop = 22 + rows * rowH + bh + robotH * .2;
+  const floor = machineTop + bh * .55;
+  const H = floor + 26;
+  L = { W, H, bw, bh, s, robotH, slots, floor, machineTop,
+        depot: { x: W / 2, y: machineTop - bh / 2 - 3 },
+        homes: [{ x: W / 2 - bw * 1.25 - 20 * s, y: floor }, { x: W / 2 + bw * 1.25 + 20 * s, y: floor }] };
+  build();
+}
+
+function build() {
+  const { W, H, bw, bh, s, slots, floor, machineTop } = L;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  G = { pipes: [], blocks: [], robots: [], packets: [] };
+
+  // floor and the parts machine
+  el("line", { x1: 12, x2: W - 12, y1: floor, y2: floor, stroke: "var(--line)", "stroke-width": 2 }, svg);
+  const m = el("g", {}, svg);
+  el("rect", { x: L.depot.x - bw * .7, y: machineTop, width: bw * 1.4, height: floor - machineTop, rx: 6, fill: "var(--machine)" }, m);
+  el("rect", { x: L.depot.x - bw * .55, y: machineTop + 6, width: bw * 1.1, height: 6, rx: 3, fill: "#FFB81C" }, m);
+  const label = el("text", { x: L.depot.x, y: floor - 9, "text-anchor": "middle", fill: "#fff", "font-size": 10 * s + 1, "letter-spacing": 1 }, m);
+  label.textContent = "PARTS";
+
+  // pipes between consecutive slots, and the route data packets follow
+  slots.slice(1).forEach((p, i) => {
+    G.pipes.push(el("line", { x1: slots[i].x, y1: slots[i].y, x2: p.x, y2: p.y, "stroke-width": 5, "stroke-linecap": "round" }, svg));
+  });
+  G.route = el("path", { d: "M" + slots.map(p => `${p.x} ${p.y}`).join(" L"), fill: "none", stroke: "none" }, svg);
+  G.routeLen = G.route.getTotalLength();
+
+  // empty slot outlines and labels
+  slots.forEach((p, i) => {
+    el("rect", { x: p.x - bw / 2, y: p.y - bh / 2, width: bw, height: bh, rx: 8, fill: "none",
+      stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 5", opacity: .55 }, svg);
+    const t = el("text", { x: p.x, y: p.y + bh / 2 + 17, "text-anchor": "middle", fill: "var(--text)", "font-size": clamp(13 * s, 11, 13) }, svg);
+    t.textContent = BLOCKS[i].name;
+  });
+
+  for (let k = 0; k < 5; k++) G.packets.push(el("circle", { r: 4.5, fill: "#FFB81C", stroke: "#fff", "stroke-width": 1.5, opacity: 0 }, svg));
+
+  // blocks
+  BLOCKS.forEach(b => {
+    const g = el("g", { opacity: 0 }, svg);
+    el("rect", { x: -bw / 2, y: -bh / 2, width: bw, height: bh, rx: 8, fill: b.color }, g);
+    el("rect", { x: -bw / 2, y: -bh / 2, width: bw, height: bh * .22, rx: 8, fill: "#fff", opacity: .14 }, g);
+    const icon = el("g", { transform: `translate(${-bh * .32} ${-bh * .32}) scale(${bh * .64 / 64})`,
+      fill: "none", stroke: "#fff", "stroke-width": 3.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    icon.innerHTML = b.icon;
+    G.blocks.push(g);
+  });
+
+  // robots: drawn with their base at (0, 0), facing the viewer
+  ROBOTS.forEach(color => {
+    const g = el("g", {}, svg);
+    const r = el("g", { transform: `scale(${s})` }, g);
+    el("ellipse", { cx: 0, cy: 3, rx: 15, ry: 3.5, fill: "#00A6D6", opacity: .35 }, r);
+    el("path", { d: "M-6 -4 L0 6 L6 -4Z", fill: "#FFB81C", opacity: .85, class: "flame" }, r);
+    const armL = el("line", { stroke: color, "stroke-width": 4.5, "stroke-linecap": "round" }, r);
+    const armR = el("line", { stroke: color, "stroke-width": 4.5, "stroke-linecap": "round" }, r);
+    el("rect", { x: -15, y: -30, width: 30, height: 24, rx: 7, fill: color }, r);
+    el("rect", { x: -8, y: -23, width: 16, height: 9, rx: 2, fill: "#fff", opacity: .3 }, r);
+    el("line", { x1: 0, y1: -46, x2: 0, y2: -55, stroke: "var(--muted)", "stroke-width": 2 }, r);
+    const bulb = el("circle", { cx: 0, cy: -56, r: 3, fill: "#FFB81C" }, r);
+    el("rect", { x: -12, y: -47, width: 24, height: 17, rx: 6, fill: "var(--robot-head)" }, r);
+    const eyes = el("g", { fill: "#0C2340" }, r);
+    el("circle", { cx: -5, cy: -38.5, r: 2.6 }, eyes);
+    el("circle", { cx: 5, cy: -38.5, r: 2.6 }, eyes);
+    G.robots.push({ g, armL, armR, eyes, bulb, flame: r.querySelector(".flame") });
+  });
+}
+
+/* Where robot r is at time t, how high its arms are (0 down, 1 up), and which block it carries. */
+function robotState(r, t) {
+  const home = L.homes[r];
+  const pick = { x: L.depot.x + (r ? 10 : -10) * L.s, y: L.depot.y + L.bh / 2 + L.robotH };
+  let job = -1;
+  for (let i = r; i < BLOCKS.length; i += 2) if (t >= i * S) job = i;
+  const p = job < 0 ? 1 : (t - job * S) / D;
+  if (job < 0 || p >= 1) {                       // idle at home; hop for joy once the pipeline is running
+    const joy = t > BUILT && t < BUILT + FLOW ? Math.abs(Math.sin((t + r * .4) * 5)) * 9 : 0;
+    return { x: home.x, y: home.y - joy, arms: t > BUILT && t < BUILT + FLOW ? 1 : 0, carry: -1 };
+  }
+  const slot = L.slots[job];
+  const place = { x: slot.x, y: slot.y + L.bh / 2 + L.robotH };
+  const arc = (a, b, q, h) => ({ x: lerp(a.x, b.x, ease(q)), y: lerp(a.y, b.y, ease(q)) - Math.sin(Math.PI * q) * h });
+  if (p < .28) return { ...arc(home, pick, p / .28, 30), arms: 0, carry: -1 };
+  if (p < .38) return { ...pick, arms: (p - .28) / .1, carry: p > .33 ? job : -1 };
+  if (p < .76) return { ...arc(pick, place, (p - .38) / .38, 50), arms: 1, carry: job };
+  if (p < .84) return { ...place, arms: 1, carry: p < .8 ? job : -1 };
+  return { ...arc(place, home, (p - .84) / .16, 30), arms: 1 - (p - .84) / .16, carry: -1 };
+}
+
+const placedAt = i => i * S + D * .8;
+
+function render(t) {
+  const { bh, robotH } = L;
+  const fade = t > BUILT + FLOW ? clamp(1 - (t - BUILT - FLOW) / FADE, 0, 1) : 1;
+  const robots = ROBOTS.map((_, r) => robotState(r, t));
+
+  robots.forEach((st, r) => {
+    const R = G.robots[r], bob = reduced ? 0 : Math.sin(t * 6 + r) * 2;
+    R.g.setAttribute("transform", `translate(${st.x} ${st.y + bob})`);
+    const a = st.arms;
+    R.armL.setAttribute("x1", -13); R.armL.setAttribute("y1", -26);
+    R.armL.setAttribute("x2", lerp(-21, -16, a)); R.armL.setAttribute("y2", lerp(-12, -50, a));
+    R.armR.setAttribute("x1", 13); R.armR.setAttribute("y1", -26);
+    R.armR.setAttribute("x2", lerp(21, 16, a)); R.armR.setAttribute("y2", lerp(-12, -50, a));
+    const blink = (t * 1.3 + r * 1.7) % 3.2 < .12;
+    R.eyes.setAttribute("transform", blink ? "translate(0 -38.5) scale(1 .15) translate(0 38.5)" : "");
+    R.bulb.setAttribute("opacity", (t * 2 + r) % 1 < .5 ? 1 : .35);
+    R.flame.setAttribute("transform", `scale(1 ${.7 + Math.abs(Math.sin(t * 18 + r)) * .5})`);
+  });
+
+  BLOCKS.forEach((b, i) => {
+    const g = G.blocks[i], slot = L.slots[i];
+    let x, y, sc = 1, op = 1;
+    const carrier = robots.findIndex(st => st.carry === i);
+    if (t >= placedAt(i)) {
+      [x, y] = [slot.x, slot.y];
+      const q = (t - placedAt(i)) / .35;
+      sc = q < 1 ? 1 + Math.sin(Math.PI * q) * .12 : 1;
+      op = fade;
+    } else if (carrier >= 0) {
+      const st = robots[carrier];
+      x = st.x; y = st.y - robotH * .98 - bh / 2;
+    } else if (t >= i * S) {
+      [x, y] = [L.depot.x, L.depot.y];
+      sc = clamp((t - i * S) / (D * .25), .05, 1);   // "printed" by the parts machine
+    } else op = 0;
+    g.setAttribute("opacity", op);
+    if (op) g.setAttribute("transform", `translate(${x} ${y}) scale(${sc})`);
+  });
+
+  G.pipes.forEach((line, i) => {
+    const on = t >= placedAt(i + 1) && fade > 0;
+    line.setAttribute("stroke", on ? "#00A6D6" : "var(--line)");
+    line.setAttribute("stroke-dasharray", on ? "none" : "4 7");
+    line.setAttribute("opacity", on ? .35 + .65 * fade : .7);
+  });
+
+  G.packets.forEach((c, k) => {
+    if (t < BUILT || fade <= 0) return c.setAttribute("opacity", 0);
+    const u = (((t - BUILT) * .22 + k / G.packets.length) % 1) * G.routeLen;
+    const p = G.route.getPointAtLength(u);
+    c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("opacity", fade);
+  });
+
+  const placed = BLOCKS.filter((_, i) => t >= placedAt(i)).length;
+  barEl.style.width = (t > BUILT + FLOW ? 0 : placed / BLOCKS.length * 100) + "%";
+  const busy = BLOCKS.findIndex((_, i) => t >= i * S && t < placedAt(i));
+  statusEl.innerHTML = reduced ? "<b>Coming soon.</b> The pipeline is ready; the service launches soon."
+    : t > BUILT + FLOW ? "Upgrading the pipeline…"
+    : t >= BUILT ? "<b>Pipeline online.</b> Data is flowing. The service launches soon."
+    : busy >= 0 ? `Installing <b>${BLOCKS[busy].name}</b>… (${placed}/${BLOCKS.length})` : "Starting up…";
+}
+
+layout();
+if (reduced) render(BUILT + 1.5);
+else {
+  const t0 = performance.now();
+  (function frame(now) { render(((now - t0) / 1000) % CYCLE); requestAnimationFrame(frame); })(t0);
+}
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduced) render(BUILT + 1.5); }, 150); });
+</script>
+</body>
+</html>
